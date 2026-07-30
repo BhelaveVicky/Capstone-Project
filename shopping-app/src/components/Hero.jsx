@@ -1,4 +1,10 @@
+import { useNavigate } from "react-router-dom";
+
+
+
 function Hero() {
+    const navigate = useNavigate();
+
   return (
     <section className="bg-blue-600 text-white">
 
@@ -13,10 +19,12 @@ function Hero() {
           <p className="text-lg mb-8">
             Buy the latest fashion, electronics and accessories.
           </p>
-
-          <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100">
-            Shop Now
-          </button>
+ <button
+      onClick={() => navigate("/products")}
+      className="bg-white text-blue-600 px-8 py-4 rounded-xl"
+    >
+      Shop Now
+    </button>
 
         </div>
 

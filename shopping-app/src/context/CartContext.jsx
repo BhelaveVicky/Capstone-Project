@@ -8,24 +8,24 @@ function CartProvider({ children }) {
   const [cart, setCart] = useState([]);
 
   const addToCart = (product) => {
-    const exist = cart.find((item) => item.id === product.id);
+    setCart((prevCart) => {
+      const exist = prevCart.find((item) => item.id === product.id);
 
-    if (exist) {
-      setCart(
-        cart.map((item) =>
+      if (exist) {
+        return prevCart.map((item) =>
           item.id === product.id
             ? { ...item, qty: item.qty + 1 }
             : item
-        )
-      );
-    } else {
-      setCart([...cart, { ...product, qty: 1 }]);
-    }
+        );
+      }
+
+      return [...prevCart, { ...product, qty: 1 }];
+    });
   };
 
   const increaseQty = (id) => {
-    setCart(
-      cart.map((item) =>
+    setCart((prevCart) =>
+      prevCart.map((item) =>
         item.id === id
           ? { ...item, qty: item.qty + 1 }
           : item
@@ -34,8 +34,8 @@ function CartProvider({ children }) {
   };
 
   const decreaseQty = (id) => {
-    setCart(
-      cart
+    setCart((prevCart) =>
+      prevCart
         .map((item) =>
           item.id === id
             ? { ...item, qty: item.qty - 1 }
@@ -46,7 +46,9 @@ function CartProvider({ children }) {
   };
 
   const removeItem = (id) => {
-    setCart(cart.filter((item) => item.id !== id));
+    setCart((prevCart) =>
+      prevCart.filter((item) => item.id !== id)
+    );
   };
 
   const totalPrice = cart.reduce(
